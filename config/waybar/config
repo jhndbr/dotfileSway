@@ -21,8 +21,7 @@
     ],
 
     "modules-right": [
-        "custom/media",
-        "custom/cava",
+        "mpris",
         "tray",
         "group/controls",
         "group/hardware",
@@ -222,27 +221,27 @@
         "interval": 1
     },
 
-    /* ── Mini Reproductor Multimedia (Compacto con Marquee) ──────── */
-    "custom/media": {
-        "format": "{}",
-        "return-type": "json",
-        "max-length": 25,
-        "exec": "~/.local/bin/waybar-media.py",
-        "interval": 1,
-        "on-click": "playerctl play-pause",
-        "on-click-right": "playerctl next",
-        "on-click-middle": "playerctl previous",
-        "on-scroll-up": "playerctl volume 0.05+",
-        "on-scroll-down": "playerctl volume 0.05-",
-        "smooth-scrolling-threshold": 1
-    },
-
-    /* ── Visualizador de Audio CAVA ──────────────────────────────── */
-    "custom/cava": {
-        "format": "{}",
-        "return-type": "json",
-        "exec": "~/.local/bin/waybar-cava.py",
-        "tooltip": true
+    /* ── Mini Reproductor Multimedia Nativo (MPRIS en C++) ───────── */
+    "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "player-icons": {
+            "default": "󰎆",
+            "spotify": "󰓇",
+            "brave": "󰊯",
+            "chrome": "󰊯",
+            "chromium": "󰊯",
+            "firefox": "󰈹",
+            "mpv": "󰎆",
+            "vlc": "󰕼"
+        },
+        "status-icons": {
+            "paused": "󰏤"
+        },
+        "dynamic-order": ["artist", "title"],
+        "dynamic-separator": " — ",
+        "dynamic-len": 24,
+        "max-length": 30
     },
 
     /* ── Centro de Control (Drawer Plegable para Luz Nocturna y Cafeína) */
@@ -295,13 +294,15 @@
         "tooltip": true
     },
 
-    /* ── Grupo Unificado de Controles de Hardware (Audio & Red) ─── */
+    /* ── Grupo Unificado de Controles (Audio, Red, Brillo, Batería) ─── */
     "group/controls": {
         "orientation": "horizontal",
         "spacing": 0,
         "modules": [
             "group/network",
-            "group/audio"
+            "group/backlight",
+            "group/audio",
+            "group/battery"
         ]
     },
 
@@ -376,6 +377,62 @@
         "tooltip-format-wifi": "{essid}\n↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}",
         "on-click": "nm-connection-editor",
         "interval": 5
+    },
+
+    /* ── Brillo Drawer ───────────────────────────────────────────── */
+    "group/backlight": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "backlight#icon",
+            "backlight#text"
+        ]
+    },
+    "backlight#icon": {
+        "format": "{icon}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "scroll-step": 5,
+        "tooltip-format": "Brillo: {percent}%"
+    },
+    "backlight#text": {
+        "format": "{percent}%",
+        "scroll-step": 5,
+        "tooltip-format": "Brillo: {percent}%"
+    },
+
+    /* ── Batería Drawer ──────────────────────────────────────────── */
+    "group/battery": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "battery#icon",
+            "battery#text"
+        ]
+    },
+    "battery#icon": {
+        "states": {
+            "good": 80,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}",
+        "format-charging": "󰂄",
+        "format-plugged": "󰚥",
+        "format-full": "󰁹",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "Batería: {capacity}%\n{timeTo} — {power:.1f}W",
+        "interval": 10
+    },
+    "battery#text": {
+        "format": "{capacity}%",
+        "tooltip-format": "{timeTo}\n{power:.1f}W",
+        "interval": 10
     },
 
     /* ── Monitor de Sistema / Hardware Unificado (Click-to-Reveal) ── */
@@ -467,9 +524,8 @@
         "on-click": "foot -e btop"
     },
 
-    /* ── Temperatura en Drawer Hardware (CPU k10temp) ────────────── */
+    /* ── Temperatura en Drawer Hardware (Detección Automática) ────── */
     "temperature": {
-        "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
         "critical-threshold": 80,
         "warning-threshold": 65,
         "format": "{icon} {temperatureC}°C",

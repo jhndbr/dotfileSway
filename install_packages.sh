@@ -96,6 +96,14 @@ PACMAN_PACKAGES=(
     gamemode
     lib32-gamemode
 
+    # Hardware Intel, Video, Aceleración & Microcódigo
+    intel-ucode
+    intel-media-driver
+    vulkan-intel
+    libva-utils
+    sof-firmware
+    thermald
+
     # Portales e Integración Wayland / XDG
     xdg-desktop-portal
     xdg-desktop-portal-wlr
@@ -248,6 +256,10 @@ fi
 log_info "Habilitando servicio power-profiles-daemon..."
 sudo systemctl enable --now power-profiles-daemon.service 2>/dev/null || true
 log_success "Servicio power-profiles-daemon habilitado"
+
+log_info "Habilitando servicio térmico de Intel (Thermald)..."
+sudo systemctl enable --now thermald.service 2>/dev/null || true
+log_success "Servicio thermald habilitado"
 
 log_info "Habilitando servicio de Bluetooth..."
 sudo systemctl enable --now bluetooth.service 2>/dev/null || true

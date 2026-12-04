@@ -29,6 +29,10 @@ while [[ $# -gt 0 ]]; do
             CLEAN_INSTALL=true
             shift
             ;;
+        -d|--device)
+            CLI_DEVICE="$2"
+            shift 2
+            ;;
         --keyboard|--kb)
             CLI_KB="$2"
             shift 2
@@ -39,6 +43,7 @@ while [[ $# -gt 0 ]]; do
             echo "Opciones:"
             echo "  -c, --clean, -f, --force    Borra las configuraciones previas en ~/.config y scripts"
             echo "                              antes de copiar las nuevas (crea un backup previo)."
+            echo "  -d, --device [laptop|pc]    Fuerza el perfil de dispositivo (Laptop o PC)."
             echo "  --keyboard [es|us|us-intl|dual]  Fuerza la distribución de teclado."
             echo "  -h, --help                  Muestra este mensaje de ayuda."
             echo ""
@@ -194,18 +199,9 @@ if [ -d "$HOME/.config/newsboat" ]; then
     [ -f "$HOME/.config/newsboat/colors" ] && ln -sf "$HOME/.config/newsboat/colors" "$HOME/.newsboat/colors"
 fi
 
-# Aplicar perfil de dispositivo específico (PC vs Laptop)
-if [ -f "$SCRIPT_DIR/config/sway/device.conf.$DEVICE_PROFILE" ]; then
-    cp -f "$SCRIPT_DIR/config/sway/device.conf.$DEVICE_PROFILE" "$HOME/.config/sway/device.conf"
-fi
-if [ "$DEVICE_PROFILE" = "laptop" ] && [ -f "$SCRIPT_DIR/config/waybar/config.laptop" ]; then
-    cp -f "$SCRIPT_DIR/config/waybar/config.laptop" "$HOME/.config/waybar/config"
-fi
-
 # ── 8. Distribución de Teclado ──────────────────────────────────
 if [ -f "$SCRIPT_DIR/scripts/keyboard-layout.sh" ]; then
     bash "$SCRIPT_DIR/scripts/keyboard-layout.sh" set "$KB_LAYOUT"
-    cp -f "$HOME/.config/sway/inputs.conf" "$SCRIPT_DIR/config/sway/inputs.conf" 2>/dev/null || true
     echo -e "  ${GREEN}✓ Distribución de teclado $KB_LAYOUT aplicada${NC}"
 fi
 

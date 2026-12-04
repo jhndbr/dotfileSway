@@ -646,26 +646,8 @@ if command -v swaymsg &>/dev/null && pgrep -x sway &>/dev/null; then
     swaymsg "exec swayosd-server --style '$HOME/.config/swayosd/style.css'" 2>/dev/null || true
 fi
 
-# ── 9. Sincronizar copias en el repositorio de dotfiles ──────────
-DOTFILES_DIR=""
-if [ -d "$REPO_DIR/config" ]; then
-    DOTFILES_DIR="$REPO_DIR"
-elif [ -d "$HOME/Documentos/Github/dotfileSway/config" ]; then
-    DOTFILES_DIR="$HOME/Documentos/Github/dotfileSway"
-fi
-
-if [ -n "$DOTFILES_DIR" ] && [ -d "$DOTFILES_DIR" ]; then
-    mkdir -p "$DOTFILES_DIR/config/gtk-3.0" "$DOTFILES_DIR/config/gtk-4.0" "$DOTFILES_DIR/config/zed/themes" "$DOTFILES_DIR/config/foot" "$DOTFILES_DIR/config/wofi" "$DOTFILES_DIR/scripts" "$DOTFILES_DIR/config/qt5ct" "$DOTFILES_DIR/config/qt6ct"
-    cp -f "$HOME/.config/gtk-3.0/dank-colors.css" "$DOTFILES_DIR/config/gtk-3.0/dank-colors.css" 2>/dev/null || true
-    cp -f "$HOME/.config/gtk-4.0/dank-colors.css" "$DOTFILES_DIR/config/gtk-4.0/dank-colors.css" 2>/dev/null || true
-    cp -f "$HOME/.config/gtk-3.0/settings.ini" "$DOTFILES_DIR/config/gtk-3.0/settings.ini" 2>/dev/null || true
-    cp -f "$HOME/.config/gtk-4.0/settings.ini" "$DOTFILES_DIR/config/gtk-4.0/settings.ini" 2>/dev/null || true
-    cp -f "$HOME/.config/qt5ct/qt5ct.conf" "$DOTFILES_DIR/config/qt5ct/qt5ct.conf" 2>/dev/null || true
-    cp -f "$HOME/.config/qt6ct/qt6ct.conf" "$DOTFILES_DIR/config/qt6ct/qt6ct.conf" 2>/dev/null || true
-    cp -f "$HOME/.config/zed/themes/dank-zed-theme.json" "$DOTFILES_DIR/config/zed/themes/dank-zed-theme.json" 2>/dev/null || true
-    cp -f "$HOME/.config/foot/foot.ini" "$DOTFILES_DIR/config/foot/foot.ini" 2>/dev/null || true
-    cp -f "$HOME/.config/wofi/style.css" "$DOTFILES_DIR/config/wofi/style.css" 2>/dev/null || true
-fi
+# ── 9. Sincronización opcional con repositorio (Desactivada para preservar integridad del dotfile) ──
+# (El repositorio permanece como fuente limpia de verdad)
 
 # ── 10. Refrescar GTK, Tipografía e Iconos en tiempo real vía D-Bus ─
 unset GTK_THEME 2>/dev/null || true

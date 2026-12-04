@@ -55,14 +55,28 @@ workspace_auto_back_and_forth yes
 
 # ── Output ──────────────────────────────────────────────────────
 output * bg ~/Pictures/1.jpg fill
-output * adaptive_sync on allow_tearing yes max_render_time 1
 include ~/.config/sway/outputs.conf
 
-# ── Input & Teclado (Modular) ───────────────────────────────────
+# ── Input (Touchpad & Teclado) ──────────────────────────────────
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+    scroll_factor 0.4
+}
+
 include ~/.config/sway/inputs.conf
 
-# ── Configuración de Dispositivo (PC / Laptop Modular) ─────────
-include ~/.config/sway/device.conf
+# ── Gestos Táctiles Touchpad (Swipe) ────────────────────────────
+bindgesture swipe:3:right workspace next
+bindgesture swipe:3:left workspace prev
+bindgesture swipe:4:up floating toggle
+bindgesture swipe:4:down focus mode_toggle
+
+# ── Comportamiento de Tapa (Lid Switch) ─────────────────────────
+# Gestionado por systemd-logind (suspensión) y swayidle (before-sleep swaylock)
+# bindswitch --reload --locked lid:on exec $lock
 
 # Selector de distribución de teclado (Super + Shift + Espacio)
 bindsym $mod+Shift+space exec $scripts/keyboard-layout.sh menu
@@ -111,6 +125,8 @@ bindsym Control+$mod+x exec $scripts/quicksettings-menu.sh
 # Gestor de monitores y pantallas
 bindsym $mod+p exec $scripts/monitor-manager.sh menu
 bindsym XF86Display exec $scripts/monitor-manager.sh menu
+bindsym $mod+m exec $scripts/monitor-manager.sh default
+bindsym $mod+F7 exec $scripts/monitor-manager.sh default
 
 # ── Navegación ──────────────────────────────────────────────────
 # Navegación con flechas
@@ -289,8 +305,9 @@ exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 exec udiskie -N &
 
-# Idle management (pantalla y reposo)
+# Idle management & Alerta de batería baja
 exec $scripts/swayidle.sh
+exec $scripts/battery-alert.sh
 
 # Filtro de luz azul (night light persistente)
 exec $scripts/gammastep-toggle.sh autostart

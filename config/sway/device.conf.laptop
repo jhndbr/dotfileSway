@@ -23,7 +23,8 @@ bindsym --locked XF86MonBrightnessDown exec $scripts/brightness.sh down
 bindsym --locked XF86MonBrightnessUp exec $scripts/brightness.sh up
 
 # ── Comportamiento de Tapa (Lid Switch) ─────────────────────────
-bindswitch --reload --locked lid:on exec $lock
+# Gestionado por systemd-logind (suspensión) y swayidle (before-sleep swaylock)
+# bindswitch --reload --locked lid:on exec $lock
 
 # ── Monitoreo de Batería Baja ──────────────────────────────────
 exec $scripts/battery-alert.sh

@@ -141,6 +141,8 @@ tooltip label {
 #controls *,
 #audio *,
 #network *,
+#backlight *,
+#battery *,
 #hardware *,
 #cpu *,
 #memory *,
@@ -151,6 +153,8 @@ tooltip label {
 #controls *:hover,
 #audio *:hover,
 #network *:hover,
+#backlight *:hover,
+#battery *:hover,
 #hardware *:hover,
 #cpu *:hover,
 #memory *:hover,
@@ -171,6 +175,8 @@ tooltip label {
 #hardware label,
 #audio label,
 #network label,
+#backlight label,
+#battery label,
 #cpu label,
 #memory label,
 #disk label,
@@ -299,7 +305,49 @@ tooltip label {
    ║  DERECHA — Media · CAVA · Clima · QuickSettings · Hardware  ║
    ══════════════════════════════════════════════════════════════ */
 
-/* Reproductor multimedia & Visualizador CAVA Fusionados (Píldora Única Compacta) */
+/* Reproductor multimedia nativo MPRIS (Píldora Completa de Alto Rendimiento) */
+#mpris {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    border-radius: 999px;
+    border: none;
+    padding: 0 10px;
+    margin: 3px 2.5px;
+    min-width: 24px;
+    color: @text_secondary;
+    background: @bg_pill;
+    transition: background 0.18s cubic-bezier(0.2, 0, 0, 1), color 0.18s ease;
+}
+
+#mpris:hover {
+    background: @bg_pill_hover;
+    color: @text_primary;
+}
+
+#mpris.playing {
+    color: @col_on_primary_container;
+    background: @col_primary_container;
+    font-weight: 500;
+}
+
+#mpris.playing:hover {
+    background: alpha(@col_primary_container, 0.85);
+}
+
+#mpris.paused,
+#mpris.stopped {
+    color: @text_muted;
+    background: @bg_pill;
+}
+
+#mpris.paused:hover,
+#mpris.stopped:hover {
+    color: @text_secondary;
+    background: @bg_pill_hover;
+}
+
+/* Reproductor multimedia legacy & Visualizador CAVA */
 #custom-media {
     font-family: "JetBrainsMono Nerd Font", monospace;
     font-size: 10.5px;
@@ -477,7 +525,9 @@ tooltip label {
 
 /* Sub-drawers */
 #network,
-#audio {
+#audio,
+#backlight,
+#battery {
     margin: 0 1px;
     padding: 0;
 }
@@ -493,6 +543,8 @@ tooltip label {
 /* Iconos de hardware e indicadores */
 #pulseaudio.icon,
 #network.icon,
+#backlight.icon,
+#battery.icon,
 #cpu.icon,
 #memory.icon,
 #disk.icon,
@@ -512,6 +564,8 @@ tooltip label {
 
 #controls:hover #pulseaudio.icon,
 #controls:hover #network.icon,
+#controls:hover #backlight.icon,
+#controls:hover #battery.icon,
 #hardware:hover #cpu.icon,
 #hardware:hover #memory.icon,
 #hardware:hover #disk.icon,
@@ -537,6 +591,8 @@ tooltip label {
 /* Texto numérico de métricas */
 #pulseaudio.text,
 #network.text,
+#backlight.text,
+#battery.text,
 #cpu.text,
 #memory.text,
 #disk.text,
@@ -550,11 +606,33 @@ tooltip label {
 
 #pulseaudio.text:hover,
 #network.text:hover,
+#backlight.text:hover,
+#battery.text:hover,
 #cpu.text:hover,
 #memory.text:hover,
 #disk.text:hover,
 #temperature.text:hover {
     color: @text_primary;
+}
+
+/* Estados de Batería */
+#battery.warning,
+#battery.icon.warning,
+#battery.text.warning {
+    color: @col_error;
+}
+
+#battery.critical,
+#battery.icon.critical,
+#battery.text.critical {
+    color: @col_error;
+}
+
+#battery.charging,
+#battery.plugged,
+#battery.icon.charging,
+#battery.icon.plugged {
+    color: @col_primary;
 }
 
 #temperature.critical,

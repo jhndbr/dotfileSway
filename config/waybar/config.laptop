@@ -22,7 +22,7 @@
     ],
 
     "modules-right": [
-        "custom/media",
+        "mpris",
         "tray",
         "custom/quicksettings",
         "group/controls",
@@ -172,19 +172,27 @@
         "interval": 1
     },
 
-    /* ── Mini Reproductor Multimedia (Compacto con Marquee) ──────── */
-    "custom/media": {
-        "format": "{}",
-        "return-type": "json",
-        "max-length": 25,
-        "exec": "~/.local/bin/waybar-media.py",
-        "interval": 1,
-        "on-click": "playerctl play-pause",
-        "on-click-right": "playerctl next",
-        "on-click-middle": "playerctl previous",
-        "on-scroll-up": "playerctl volume 0.05+",
-        "on-scroll-down": "playerctl volume 0.05-",
-        "smooth-scrolling-threshold": 1
+    /* ── Mini Reproductor Multimedia Nativo (MPRIS en C++) ───────── */
+    "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "player-icons": {
+            "default": "󰎆",
+            "spotify": "󰓇",
+            "brave": "󰊯",
+            "chrome": "󰊯",
+            "chromium": "󰊯",
+            "firefox": "󰈹",
+            "mpv": "󰎆",
+            "vlc": "󰕼"
+        },
+        "status-icons": {
+            "paused": "󰏤"
+        },
+        "dynamic-order": ["artist", "title"],
+        "dynamic-separator": " — ",
+        "dynamic-len": 24,
+        "max-length": 30
     },
 
     /* ── Centro de Control (QuickSettings Wofi) ──────────────────── */
